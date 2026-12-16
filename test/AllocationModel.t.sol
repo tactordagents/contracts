@@ -12,9 +12,9 @@ contract AllocationModelTest {
         requests[1] = 3500;
         requests[2] = 2000;
         requests[3] = 3000;
-        bool[] memory partial = new bool[](4);
-        partial[3] = true;
-        (uint256[] memory allocations, uint256 remaining) = model.allocate(10000, requests, partial);
+        bool[] memory partialFlags = new bool[](4);
+        partialFlags[3] = true;
+        (uint256[] memory allocations, uint256 remaining) = model.allocate(10000, requests, partialFlags);
         require(allocations[0] == 4000 && allocations[1] == 3500, "first two");
         require(allocations[2] == 2000 && allocations[3] == 500 && remaining == 0, "last two");
     }
@@ -31,14 +31,14 @@ contract AllocationModelTest {
         uint256[] memory requests = new uint256[](2);
         requests[0] = first;
         requests[1] = second;
-        bool[] memory partial = new bool[](2);
-        partial[0] = partialFirst;
-        partial[1] = partialSecond;
-        (uint256[] memory a, uint256 remaining) = model.allocate(capacity, requests, partial);
+        bool[] memory partialFlags = new bool[](2);
+        partialFlags[0] = partialFirst;
+        partialFlags[1] = partialSecond;
+        (uint256[] memory a, uint256 remaining) = model.allocate(capacity, requests, partialFlags);
         require(a[0] <= first && a[1] <= second, "request bound");
         require(a[0] + a[1] + remaining == capacity, "conservation");
-        require(partialFirst || a[0] == 0 || a[0] == first, "first partial");
-        require(partialSecond || a[1] == 0 || a[1] == second, "second partial");
+        require(partialFirst || a[0] == 0 || a[0] == first, "first partialFlags");
+        require(partialSecond || a[1] == 0 || a[1] == second, "second partialFlags");
     }
 
     function testRejectLengthMismatch() public {
