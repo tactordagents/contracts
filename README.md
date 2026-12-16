@@ -1,5 +1,11 @@
 # Tactord Contracts
 
+<p><img src="https://raw.githubusercontent.com/tactordagents/Tactord/main/public/tactord.svg" width="42" alt="Tactord mark"></p>
+
+[![CI](https://github.com/tactordagents/contracts/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/tactordagents/contracts/actions/workflows/test.yml)
+
+[Website](https://tactord.com) · [Ecosystem](https://github.com/tactordagents) · [Changelog](CHANGELOG.md)
+
 A local Solidity reference implementation of the CRE allocation rule. This is an EVM computation prototype, not a deployed protocol or a custody contract.
 
 ```sh
