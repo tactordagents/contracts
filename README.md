@@ -21,6 +21,6 @@ The implementation is not audited and has not been deployed to Robinhood Chain o
 
 ## Tactord token
 
-Ticker: **$TACTORD**
+Ticker: **$TAC**
 
 For project information, see the [official profile](https://github.com/tactordagents).
